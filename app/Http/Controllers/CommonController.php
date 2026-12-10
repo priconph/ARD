@@ -215,7 +215,7 @@ class CommonController extends Controller
         ->get();
         return DataTables::of($tuv_attachments)
         ->addColumn('attachment_title', function($data){
-            return $result = '<a href="' . asset('public/storage/' . $data->path .$data->id . '.' . pathinfo($data->filename, PATHINFO_EXTENSION)) . '" target="_blank">' . $data->filename . '</a>';
+            return $result = '<a href="' . asset('storage/app/public/' . $data->path . $data->id . '.' . pathinfo($data->filename, PATHINFO_EXTENSION)) . '" download="' . e($data->filename) . '" target="_blank">' . $data->filename . '</a>';
         })
         ->addColumn('attachment_remarks', function($data){
             return $data->remarks;
